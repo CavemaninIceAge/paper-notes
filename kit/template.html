@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--TITLE--></title>
+<style>
+/*KATEX_CSS*/
+:root {
+  --bg: #fbfaf7;
+  --paper: #ffffff;
+  --fg: #1d2127;
+  --fg2: #3d434c;
+  --line: #e4e0d6;
+  --accent: #1f5fae;
+  --accent-soft: #eaf1fb;
+  --eg: #f5f2ea;
+  --eg-line: #c9bfa6;
+  --warn: #fbf1ea;
+  --warn-line: #c77d4a;
+  --code: #f3f2ee;
+  --th: #f1efe9;
+  --svg-fill: #f4f6fa;
+  --svg-fill2: #fdf3e6;
+  --svg-stroke: #3d434c;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171b;
+    --paper: #1b1e23;
+    --fg: #e5e6e8;
+    --fg2: #c2c6cc;
+    --line: #30343b;
+    --accent: #7fb0f0;
+    --accent-soft: #1d2836;
+    --eg: #222220;
+    --eg-line: #6d6553;
+    --warn: #2a201b;
+    --warn-line: #c98a5c;
+    --code: #23262c;
+    --th: #23262c;
+    --svg-fill: #222a35;
+    --svg-fill2: #33291d;
+    --svg-stroke: #c2c6cc;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15171b;
+  --paper: #1b1e23;
+  --fg: #e5e6e8;
+  --fg2: #c2c6cc;
+  --line: #30343b;
+  --accent: #7fb0f0;
+  --accent-soft: #1d2836;
+  --eg: #222220;
+  --eg-line: #6d6553;
+  --warn: #2a201b;
+  --warn-line: #c98a5c;
+  --code: #23262c;
+  --th: #23262c;
+  --svg-fill: #222a35;
+  --svg-fill2: #33291d;
+  --svg-stroke: #c2c6cc;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.8;
+}
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+nav.toc { font-size: 15px; line-height: 1.6; }
+nav.toc details { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 18px 0 8px; background: var(--paper); }
+nav.toc summary { cursor: pointer; font-weight: 600; }
+nav.toc ol { list-style: none; margin: 0; padding: 0; }
+nav.toc > details > ol > li { margin-top: 10px; }
+nav.toc > details > ol > li > a { font-weight: 600; }
+nav.toc ol ol { padding-left: 1em; }
+nav.toc ol ol li { margin: 3px 0; }
+nav.toc a { color: var(--fg2); text-decoration: none; }
+nav.toc a:hover, nav.toc a.on { color: var(--accent); }
+main { min-width: 0; padding-bottom: 80px; }
+@media (min-width: 1080px) {
+  .wrap { grid-template-columns: 250px minmax(0, 1fr); gap: 48px; }
+  nav.toc { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; padding: 28px 0; }
+  nav.toc details { border: 0; padding: 0; margin: 0; background: none; }
+  nav.toc summary { list-style: none; pointer-events: none; }
+  nav.toc summary::-webkit-details-marker { display: none; }
+}
+article { max-width: 780px; }
+h1 { font-size: 30px; line-height: 1.35; margin: 40px 0 8px; letter-spacing: .02em; }
+h2 {
+  font-size: 25px; line-height: 1.4; margin: 64px 0 8px; padding-top: 18px;
+  border-top: 3px solid var(--fg);
+}
+h3 { font-size: 21px; line-height: 1.45; margin: 44px 0 6px; }
+h4 { font-size: 18px; line-height: 1.5; margin: 30px 0 4px; }
+h5 { font-size: 17px; margin: 20px 0 2px; }
+p { margin: 10px 0; }
+ul, ol { padding-left: 1.5em; margin: 8px 0; }
+li { margin: 4px 0; }
+strong { font-weight: 650; }
+a { color: var(--accent); }
+.key, .eg, .warn {
+  margin: 16px 0; padding: 12px 16px; border-radius: 8px; border-left: 4px solid;
+}
+.key { background: var(--accent-soft); border-color: var(--accent); }
+.eg { background: var(--eg); border-color: var(--eg-line); }
+.warn { background: var(--warn); border-color: var(--warn-line); }
+.key > :first-child, .eg > :first-child, .warn > :first-child { margin-top: 0; }
+.key > :last-child, .eg > :last-child, .warn > :last-child { margin-bottom: 0; }
+.bt { font-weight: 650; }
+.nobr { white-space: nowrap; }
+.tbl { overflow-x: auto; margin: 14px 0; }
+table { border-collapse: collapse; font-size: 15.5px; line-height: 1.6; min-width: 60%; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: var(--th); font-weight: 600; }
+td.c, th.c { text-align: center; }
+pre { background: var(--code); border-radius: 8px; padding: 12px 14px; overflow-x: auto; font-size: 14px; line-height: 1.55; }
+code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: .9em; }
+p code, li code, td code { background: var(--code); padding: 1px 5px; border-radius: 4px; }
+.katex { font-size: 1.06em; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; margin: 12px 0; }
+figure { margin: 18px 0; }
+figure svg { display: block; width: 100%; height: auto; max-width: 680px; margin: 0 auto; }
+svg text { fill: var(--fg); font-family: inherit; }
+.tex-err { color: #c00; border: 1px dashed #c00; }
+.theme-btn {
+  position: fixed; right: 14px; bottom: 14px; z-index: 5;
+  border: 1px solid var(--line); background: var(--paper); color: var(--fg);
+  border-radius: 20px; padding: 6px 14px; font: inherit; font-size: 14px; cursor: pointer;
+}
+@page { size: A4; margin: 13mm 14mm; }
+@media print {
+  nav.toc, .theme-btn { display: none; }
+  .wrap { display: block; padding: 0; }
+  article { max-width: none; }
+  body { background: #fff; font-size: 10.5pt; line-height: 1.62; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h1 { font-size: 19pt; margin: 0 0 6pt; }
+  h2 { font-size: 16pt; margin: 0 0 4pt; padding-top: 8pt; break-before: page; }
+  h1 + h2, h1 + .sec > h2:first-child { break-before: auto; }
+  h3 { font-size: 13.5pt; margin: 16pt 0 3pt; }
+  h4 { font-size: 11.5pt; margin: 11pt 0 2pt; }
+  h3, h4, h5, .bt { break-after: avoid; }
+  p { margin: 5pt 0; }
+  li { margin: 2pt 0; }
+  .key, .eg, .warn { margin: 8pt 0; padding: 6pt 10pt; }
+  .katex-display { margin: 6pt 0; padding: 2pt 0; }
+  table { font-size: 9.5pt; }
+  th, td { padding: 3pt 6pt; }
+  tr, figure, .katex-display { break-inside: avoid; }
+  figure { margin: 8pt 0; }
+  figure svg { max-width: 15cm; }
+  pre { font-size: 8.5pt; padding: 6pt 8pt; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc"><details open><summary>目录</summary><ol><!--TOC--></ol></details></nav>
+<main><article>
+<h1><!--TITLE--></h1>
+<!--BODY-->
+</article></main>
+</div>
+<button class="theme-btn" type="button" id="themeBtn">深色</button>
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('themeBtn')
+  function isDark() {
+    var t = root.getAttribute('data-theme')
+    if (t) return t === 'dark'
+    return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches
+  }
+  function label() { btn.textContent = isDark() ? '浅色' : '深色' }
+  try { var s = localStorage.getItem('lecture-theme'); if (s) root.setAttribute('data-theme', s) } catch (e) {}
+  label()
+  btn.addEventListener('click', function () {
+    var next = isDark() ? 'light' : 'dark'
+    root.setAttribute('data-theme', next)
+    try { localStorage.setItem('lecture-theme', next) } catch (e) {}
+    label()
+  })
+  var narrow = window.matchMedia('(max-width: 1079px)')
+  var det = document.querySelector('nav.toc details')
+  if (narrow.matches) det.removeAttribute('open')
+  document.querySelectorAll('nav.toc a').forEach(function (a) {
+    a.addEventListener('click', function () { if (narrow.matches) det.removeAttribute('open') })
+  })
+  var links = {}
+  document.querySelectorAll('nav.toc a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a })
+  if ('IntersectionObserver' in window) {
+    var cur = null
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting && links[e.target.id]) {
+          if (cur) cur.classList.remove('on')
+          cur = links[e.target.id]; cur.classList.add('on')
+        }
+      })
+    }, { rootMargin: '0px 0px -75% 0px' })
+    document.querySelectorAll('h2[id], h3[id]').forEach(function (h) { io.observe(h) })
+  }
+})()
+</script>
+</body>
+</html>

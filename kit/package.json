@@ -1,0 +1,8 @@
+{
+  "name": "paper-notes-kit",
+  "private": true,
+  "description": "把讲义片段拼成单文件 HTML，KaTeX 在组装时渲染好",
+  "dependencies": {
+    "katex": "0.16.22"
+  }
+}
