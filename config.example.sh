@@ -2,6 +2,7 @@
 # 路径带空格时引号不能省。
 
 # 本机自动找不到浏览器或 node 时填（只填这两行仍是本机模式）
+# 留空时先找 ~/.local/opt/chrome-for-testing 下的测试版 Chrome（测试版 Chrome（Chrome for Testing）的包名和日常用的 Chrome 不同；拿日常 Chrome 跑无头，进程没退干净时，用户在程序坞点 Chrome 就打不开窗口。），没有再用日常 Chrome。
 # CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 # NODE="$HOME/.nvm/versions/node/v20.0.0/bin/node"
 
